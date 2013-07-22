@@ -45,3 +45,4 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 (fill! s 3.0)
 ; s => #<ArraySubVector [3.0,3.0,3.0,3.0,3.0]>
 ; v => #<Vector [0.0,1.0,3.0,3.0,3.0,3.0,3.0,7.0,8.0,9.0]>
+```
