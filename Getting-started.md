@@ -33,7 +33,7 @@ Once `core.matrix` is available, you can start using `vectorz-clj` directly via 
 => #<Matrix [[1.0,2.0,3.0],[2.0,4.0,6.0],[3.0,6.0,9.0]]>
 
 (* m a)
-#<Vector3 [14.0,28.0,42.0]>
+=> #<Vector3 [14.0,28.0,42.0]>
 ```
 
 ### Oprional: setting vectorz-clj as the default core.matrix implementation
