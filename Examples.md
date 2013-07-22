@@ -25,7 +25,7 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 ; => 14.0
 ```
 
-### Example 1: basic matrix operations
+### Example 2: basic matrix operations
 
 ```clojure
 (def M (array [[1 2] [3 4]])
@@ -49,8 +49,36 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 ; => (1.0 2.0 3.0 4.0)
 ```
 
+### Example 3: higher dimensional arrays
 
-### Example 2: mutating a vector
+`vectorz-clj` supports arbitrary N-dimensional arrays of `double` values. In general, 1D and 2D matrices will have more optimised operations, but this support is here when you need it.
+
+```clojure
+(def A (array [[[1 2] [3 4]] [[5 6] [7 8]]]))
+; => #<SliceArray [[[1.0,2.0],[3.0,4.0]],[[5.0,6.0],[7.0,8.0]]]>
+
+(dimensionality A)
+; => 3
+
+(first (slices A))
+; => #<Matrix22 [[1.0,2.0],[3.0,4.0]]>
+
+(second (slices A))
+; => #<Matrix22 [[5.0,6.0],[7.0,8.0]]>
+
+;; get slice along dimension 1 (the second dimension)
+(slice A 1 1)
+; => #<SliceArray [[3.0,4.0],[7.0,8.0]]>
+
+(transpose A)
+; => #<NDArray [[[1.0,5.0],[3.0,7.0]],[[2.0,6.0],[4.0,8.0]]]>
+
+;; The * operator performs an inner-product with higher dimensional arrays
+(* A [1 10])
+; => #<Matrix [[21.0,43.0],[65.0,87.0]]>
+```
+
+### Example 4: mutating a vector
 
 ```clojure
 ;; vectorz-clj vectors are mutable by default. This is a double-edged sword: 
