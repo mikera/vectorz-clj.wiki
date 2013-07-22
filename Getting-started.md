@@ -6,17 +6,37 @@ Follow the instructions to install with Leiningen / Maven from Clojars:
 
  - https://clojars.org/net.mikera/vectorz-clj
 
-### Require the vectorz-clj code in your source file
+### Use/require the `core.matrix` implementation
 
-This is needed to load the `vectorz-clj` implementation, and optionally provide a convenient alias for the functions in `mikera.vectorz.core`. Usually the easiest way to do this is to add the `vectorz-clj` require in your namespace statement, e.g.
+This is needed to make the `core.matrix` API available. Often the most convenient way to do this is to add a `:use` clause in your namespace statement, e.g.
 
 ```clojure
 (ns your.brilliant.namespace
-  (:require [mikera.vectorz.core :as v]))
+  (:use [clojure.core.matrix]))
 ```
 
 However you can also do this at the REPL, e.g. with
 
 ```clojure
-(require 'mikera.vectorz.core)
+(use 'clojure.core.matrix)
+```
+
+### Start using vectorz-clj
+
+Once `core.matrix` is available, you can start using `vectorz-clj` directly via the core.matrix API. If you want to use `vectorz-clj` as the default implementation, then you can do:
+
+```clojure
+(set-current-implementation :vectorz)
+```
+This will ensure that the `core.matrix` functions use `vectorz-clj` matrices and vectors by default. You can now directly use the `core.matrix` API to do whatever you like:
+
+```clojure
+(def a (array [1 2 3])
+=> #<Vector3 [1.0,2.0,3.0]>
+
+(def m (outer-product a a))
+=> #<Matrix [[1.0,2.0,3.0],[2.0,4.0,6.0],[3.0,6.0,9.0]]>
+
+(* m a)
+#<Vector3 [14.0,28.0,42.0]>
 ```
