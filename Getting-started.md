@@ -29,10 +29,10 @@ Once `core.matrix` is available, you can start using `vectorz-clj` directly via 
 (def a (array :vectorz [1 2 3])
 => #<Vector3 [1.0,2.0,3.0]>
 
-(def m (outer-product a a))
+(def M (outer-product a a))
 => #<Matrix [[1.0,2.0,3.0],[2.0,4.0,6.0],[3.0,6.0,9.0]]>
 
-(* m a)
+(mul M a)
 => #<Vector3 [14.0,28.0,42.0]>
 ```
 
