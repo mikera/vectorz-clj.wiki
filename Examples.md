@@ -31,6 +31,9 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 (def M (array [[1 2] [3 4]])
 ; => #<Matrix22 [[1.0,2.0],[3.0,4.0]]>
 
+(vec (shape M))
+; => [2 2]
+
 (* 2 M)
 ; => #<Matrix22 [[2.0,4.0],[6.0,8.0]]>
 
