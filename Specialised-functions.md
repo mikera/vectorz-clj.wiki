@@ -1,6 +1,7 @@
-vectorz-clj provides some specialised functions in a separate Clojure API that is *not* part of `core.matrix`.
+vectorz-clj provides some specialised functions in a separate Clojure API that is *not* part of `core.matrix`. Normally you should use the `core.matrix` API directly, but there may be some reasons to use these, e.g.:
 
-Vectorz also provides some specialised functions in the `mikera.vectorz.core` namespace that give access to advanced features of Vectorz that are not necessarily available through the `core.matrix` API. These include type hinted and primitive functions that may perform better than using the general purpose `core.matrix` API.
+ - Type hinted and primitive functions that may perform better than using the general purpose `core.matrix` API. 
+ - Experimental features not yet in `core.matrix`
 
 Here are some Vector Examples:
 
