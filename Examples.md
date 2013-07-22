@@ -86,13 +86,14 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 
 ### Example 4: mutating a vector
 
-```clojure
-;; vectorz-clj vectors are mutable by default. This is a double-edged sword: 
-;; normally you should not mutate vectors as it can introduce extra
-;; complexity and concurrency-related issues. However the features are there
-;; if you need them. All core.matrix API functions that mutate their operands
-;; are clearly indicated with a "!" at the end of the name.
+`vectorz-clj` vectors are *mutable* by default. This is a double-edged sword: 
+normally you should not mutate vectors as it can introduce extra
+complexity and concurrency-related issues. However the features are there
+if you need them. All `core.matrix` API functions that mutate their operands
+are clearly indicated with a "!" at the end of the name, so that you can clearly tell
+when you are entering the danger zone.
 
+```clojure
 (def v (array (range 10)))
 ; => #<Vector [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]>
 
