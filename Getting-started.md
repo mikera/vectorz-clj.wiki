@@ -36,6 +36,8 @@ Once `core.matrix` is available, you can start using `vectorz-clj` directly via 
 => #<Vector3 [14.0,28.0,42.0]>
 ```
 
+For more usage examples see the [[Examples]] page.
+
 ### Oprional: setting vectorz-clj as the default core.matrix implementation
 
 If you want to use `vectorz-clj` as the default implementation, then you can do:
