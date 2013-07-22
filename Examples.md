@@ -82,6 +82,9 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 ;; The * operator performs an inner-product with higher dimensional arrays
 (* A [1 10])
 ; => #<Matrix [[21.0,43.0],[65.0,87.0]]>
+
+(reshape A [2 4])
+; => #<Matrix [[1.0,2.0,3.0,4.0],[5.0,6.0,7.0,8.0]]>
 ```
 
 ### Example 4: mutating a vector
