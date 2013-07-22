@@ -23,15 +23,10 @@ However you can also do this at the REPL, e.g. with
 
 ### Start using vectorz-clj
 
-Once `core.matrix` is available, you can start using `vectorz-clj` directly via the core.matrix API. If you want to use `vectorz-clj` as the default implementation, then you can do:
+Once `core.matrix` is available, you can start using `vectorz-clj` directly via the core.matrix API. You can now directly use the `core.matrix` API to do whatever you like:
 
 ```clojure
-(set-current-implementation :vectorz)
-```
-This will ensure that the `core.matrix` functions use `vectorz-clj` matrices and vectors by default. You can now directly use the `core.matrix` API to do whatever you like:
-
-```clojure
-(def a (array [1 2 3])
+(def a (array :vectorz [1 2 3])
 => #<Vector3 [1.0,2.0,3.0]>
 
 (def m (outer-product a a))
@@ -40,3 +35,18 @@ This will ensure that the `core.matrix` functions use `vectorz-clj` matrices and
 (* m a)
 #<Vector3 [14.0,28.0,42.0]>
 ```
+
+### Oprional: setting vectorz-clj as the default core.matrix implementation
+
+If you want to use `vectorz-clj` as the default implementation, then you can do:
+
+```clojure
+(set-current-implementation :vectorz)
+```
+This will ensure that the `core.matrix` functions use `vectorz-clj` matrices and vectors by default. For example, the `array` API function will now automatically return [Vectorz](https://github.com/mikera/vectorz) instances:
+
+```clojure
+(def B (array [[1 2] [3 4]]))
+=> #<Matrix22 [[1.0,2.0],[3.0,4.0]]>
+
+**WARNING** the default implementation is a global setting. Only do this if you are sure it won't interfere with any other code. In general, it is OK to do this in your own application code, but it's a bad idea to do it if you are writing a library that will be used by others, because it may cause conflicts with users that want to set a different `core.matrix` implementation
