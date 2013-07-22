@@ -23,6 +23,9 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 
 (dot v v)
 ; => 14.0
+
+(normalise v)
+; => #<Vector3 [0.2672612419124244,0.5345224838248488,0.8017837257372732]>
 ```
 
 ### Example 2: basic matrix operations
