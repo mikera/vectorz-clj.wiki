@@ -25,6 +25,31 @@ Here are some examples of using `vectorz-clj` with the `core.matrix` API. These 
 ; => 14.0
 ```
 
+### Example 1: basic matrix operations
+
+```clojure
+(def M (array [[1 2] [3 4]])
+; => #<Matrix22 [[1.0,2.0],[3.0,4.0]]>
+
+(* 2 M)
+; => #<Matrix22 [[2.0,4.0],[6.0,8.0]]>
+
+;; matrix multiplication using clojure.core.operators/*
+;; note that core.matrix supports using a regular Clojure vector here!
+(* M [1 1])
+; => #<Vector [3.0,7.0]>
+
+;; get a sequence of all the rows in the matrix
+(rows M)
+; => (#<MatrixRowView [1.0,2.0]> #<MatrixRowView [3.0,4.0]>)
+
+;; get a sequence of all elements in the matrix
+;; these will always be Double values when using vectorz-clj
+(eseq M)
+; => (1.0 2.0 3.0 4.0)
+```
+
+
 ### Example 2: mutating a vector
 
 ```clojure
