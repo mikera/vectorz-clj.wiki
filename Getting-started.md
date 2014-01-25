@@ -32,13 +32,13 @@ Once `core.matrix` is available, you can start using `vectorz-clj` directly via 
 (def M (outer-product a a))
 => #<Matrix [[1.0,2.0,3.0],[2.0,4.0,6.0],[3.0,6.0,9.0]]>
 
-(mul M a)
+(mmul M a)
 => #<Vector3 [14.0,28.0,42.0]>
 ```
 
 For more usage examples see the [[Examples]] page.
 
-### Oprional: setting vectorz-clj as the default core.matrix implementation
+### Optional: setting vectorz-clj as the default core.matrix implementation
 
 If you want to use `vectorz-clj` as the default implementation, then you can do:
 
