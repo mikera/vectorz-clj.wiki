@@ -27,13 +27,13 @@ Once `core.matrix` is available, you can start using `vectorz-clj` directly via 
 
 ```clojure
 (def a (array :vectorz [1 2 3])
-=> #<Vector3 [1.0,2.0,3.0]>
+=> #vectorz/vector [1.0,2.0,3.0]
 
 (def M (outer-product a a))
-=> #<Matrix [[1.0,2.0,3.0],[2.0,4.0,6.0],[3.0,6.0,9.0]]>
+=> #vectorz/matrix [[1.0,2.0,3.0],[2.0,4.0,6.0],[3.0,6.0,9.0]]
 
 (mmul M a)
-=> #<Vector3 [14.0,28.0,42.0]>
+=> #vectorz/vector [14.0,28.0,42.0]
 ```
 
 For more usage examples see the [[Examples]] page.
@@ -49,7 +49,7 @@ This will ensure that the `core.matrix` functions use `vectorz-clj` matrices and
 
 ```clojure
 (def B (array [[1 2] [3 4]]))
-=> #<Matrix22 [[1.0,2.0],[3.0,4.0]]>
+=> #vectorz/matrix [[1.0,2.0],[3.0,4.0]]
 ```
 
 **WARNING** the default implementation is a global setting. Only do this if you are sure it won't interfere with any other code. In general, it is OK to do this in your own application code, but it's a bad idea to do it if you are writing a library that will be used by others, because it may cause conflicts with users that want to set a different `core.matrix` implementation
